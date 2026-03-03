@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise</title>
+    <style>
+        body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #ffebee; font-family: 'Arial', sans-serif; overflow: hidden; }
+        #card { width: 300px; height: 400px; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; justify-content: center; align-items: center; text-align: center; cursor: pointer; position: relative; z-index: 1; transition: 0.5s; }
+        .heart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ffc1e3; clip-path: heart; transform: scale(0); transition: 1.5s ease-in-out; z-index: 10; pointer-events: none; display: flex; justify-content: center; align-items: center; }
+        .heart-shape { position: absolute; background: #ffc1e3; width: 100px; height: 100px; transform: rotate(-45deg); scale: 0; transition: 1.5s; }
+        .heart-shape::before, .heart-shape::after { content: ""; width: 100px; height: 100px; background: #ffc1e3; border-radius: 50%; position: absolute; }
+        .heart-shape::before { top: -50px; left: 0; }
+        .heart-shape::after { left: 50px; top: 0; }
+        .open .heart-shape { scale: 30; }
+        #message { opacity: 0; transition: 2s; color: #d81b60; padding: 20px; z-index: 11; position: absolute; text-align: center; display:none;}
+        .show-msg #message { opacity: 1; display: block; }
+    </style>
+</head>
+<body ondblclick="openCard()">
+
+    <div id="card">
+        <h2>Double Tap to Open ❤️</h2>
+    </div>
+
+    <div class="heart-shape" id="heart"></div>
+
+    <div id="message">
+        <h1>Happy Birthday! 🎂</h1>
+        <p>Aapki smile hamesha bani rahe.<br>You are special!</p>
+    </div>
+
+    <script>
+        function openCard() {
+            document.getElementById('heart').style.scale = "50";
+            setTimeout(() => {
+                document.body.classList.add('show-msg');
+                document.getElementById('card').style.display = "none";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
